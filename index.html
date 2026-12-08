@@ -30,26 +30,54 @@
  <div class="panel">
   <h3>02 · Elige tu casting</h3>
   <p class="note">Selecciona personajes de tu biblioteca. Más adelante incorporaremos el catálogo oficial completo.</p>
-  <input id="characterSearch" placeholder="Buscar personaje..." oninput="renderPicks()">
+  <input id="characterSearch" placeholder="Buscar personaje...">
   <div id="seasonPicks" class="picklist"></div>
   <div class="row">
    <span class="note" id="selectedCount">0 seleccionados</span>
-   <button class="btn light" onclick="selectAllCharacters()">Seleccionar todos</button>
+   <button class="btn light">Seleccionar todos</button>
   </div>
  </div>
 
  <div class="panel">
   <h3>03 · Elige la inspiración de tu temporada</h3>
   <p class="note">El formato puede servirte como punto de partida. No te obliga a copiar todas sus reglas.</p>
-  <div class="format-grid" id="formatChoices">
-   <button class="format selected" data-format="Isla del Drama" onclick="chooseFormat(this)"><span class="pill">CLÁSICO</span><b>Isla del Drama</b><small>Campamento, equipos y desafíos de supervivencia.</small></button>
-   <button class="format" data-format="Luz, Drama, Acción" onclick="chooseFormat(this)"><span class="pill">PELÍCULA</span><b>Luz, Drama, Acción</b><small>Estudios, películas y desafíos cinematográficos.</small></button>
-   <button class="format" data-format="Gira Mundial" onclick="chooseFormat(this)"><span class="pill">VIAJE</span><b>Gira Mundial</b><small>Desafíos internacionales y aventura.</small></button>
-   <button class="format" data-format="Venganza de la Isla" onclick="chooseFormat(this)"><span class="pill">MUTACIÓN</span><b>Venganza de la Isla</b><small>Una isla contaminada y nuevos peligros.</small></button>
-   <button class="format" data-format="All Stars" onclick="chooseFormat(this)"><span class="pill">ESTRELLAS</span><b>All Stars</b><small>Regresan los concursantes más conocidos.</small></button>
-   <button class="format" data-format="Personalizado" onclick="chooseFormat(this)"><span class="pill">LIBRE</span><b>Personalizado</b><small>Construye una mezcla a tu gusto.</small></button>
-  </div>
- </div>
+ <div class="format-grid" id="formatChoices">
+ <button class="format selected" data-format="Isla del Drama">
+  <span class="pill">CLÁSICO</span>
+  <b>Isla del Drama</b>
+  <small>Campamento, equipos y desafíos de supervivencia.</small>
+ </button>
+
+ <button class="format" data-format="Luz, Drama, Acción">
+  <span class="pill">PELÍCULA</span>
+  <b>Luz, Drama, Acción</b>
+  <small>Estudios, películas y desafíos cinematográficos.</small>
+ </button>
+
+ <button class="format" data-format="Gira Mundial">
+  <span class="pill">VIAJE</span>
+  <b>Gira Mundial</b>
+  <small>Desafíos internacionales y aventura.</small>
+ </button>
+
+ <button class="format" data-format="Venganza de la Isla">
+  <span class="pill">MUTACIÓN</span>
+  <b>Venganza de la Isla</b>
+  <small>Una isla contaminada y nuevos peligros.</small>
+ </button>
+
+ <button class="format" data-format="All Stars">
+  <span class="pill">ESTRELLAS</span>
+  <b>All Stars</b>
+  <small>Regresan los concursantes más conocidos.</small>
+ </button>
+
+ <button class="format" data-format="Personalizado">
+  <span class="pill">LIBRE</span>
+  <b>Personalizado</b>
+  <small>Construye una mezcla a tu gusto.</small>
+ </button>
+</div>
 
  <div class="panel">
   <h3>04 · Configura las reglas</h3>
