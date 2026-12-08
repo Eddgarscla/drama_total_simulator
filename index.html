@@ -1,137 +1,358 @@
+
 <!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#171326">
+<meta name="theme-color" content="#263d31">
 <title>Drama Total Simulator</title>
 <style>
-:root{--bg:#11101a;--panel:#1d1a2b;--panel2:#28233a;--ink:#fff8f1;--muted:#bcb5ca;--pink:#ff5ca8;--gold:#ffd36b;--teal:#62e0d0;--red:#ff667d;--line:#39334d}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#302044 0,#171326 45%,#101019 100%);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-header{padding:24px 18px 18px;background:linear-gradient(120deg,#3b1e4b,#1d1a2b 70%);border-bottom:1px solid var(--line)}
-.brand{font-size:12px;letter-spacing:.2em;color:var(--gold);font-weight:800}.hero{font-size:clamp(28px,8vw,42px);line-height:.98;font-weight:1000;margin:9px 0 8px;text-transform:uppercase;letter-spacing:-.04em}.hero span{color:var(--pink)}.sub{color:var(--muted);font-size:14px;max-width:560px}
-nav{display:flex;gap:8px;padding:12px 14px;overflow:auto;position:sticky;top:0;background:#151321ee;backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid var(--line)}
-nav button{white-space:nowrap;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:10px 14px;font-weight:750}
-nav button.active{background:var(--pink);border-color:var(--pink);color:#241326}
-main{max-width:900px;margin:auto;padding:18px 14px 80px}.section{display:none}.section.active{display:block}
-h2{font-size:23px;margin:8px 0 6px}.lead{color:var(--muted);font-size:14px;margin:0 0 18px}
-.panel{background:linear-gradient(145deg,#242036,#1b1928);border:1px solid var(--line);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 12px 30px #0002}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
-input,select,textarea{width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--line);background:#12111c;color:var(--ink);font:inherit;margin:6px 0 12px}
-label{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-button,.btn{border:0;border-radius:12px;padding:12px 15px;background:var(--pink);color:#251323;font-weight:850;font-size:14px;cursor:pointer}
-button.secondary{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}button.gold{background:var(--gold)}button.danger{background:#572536;color:#ffdce3}
-button:disabled{opacity:.4;cursor:not-allowed}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.stat{background:#14121e;border:1px solid var(--line);border-radius:13px;padding:12px}.stat b{display:block;font-size:24px}.stat span{font-size:11px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:10px}
-.char{overflow:hidden;background:#171522;border:1px solid var(--line);border-radius:15px;position:relative}
-.portrait{width:100%;aspect-ratio:4/5;object-fit:cover;background:linear-gradient(140deg,#49334f,#242238);display:block}
-.charinfo{padding:9px}.charinfo b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.charinfo small{color:var(--muted)}
-.char .remove{position:absolute;top:7px;right:7px;border-radius:50%;padding:6px 9px;background:#1a1422dd;color:white}
-.empty{border:1px dashed #5c526e;border-radius:15px;padding:24px;text-align:center;color:var(--muted)}
-.note{font-size:12px;color:var(--muted);line-height:1.5}
-.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 9px;color:var(--muted);font-size:11px;font-weight:800}
-.checklist{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px}
-.pick{display:flex;align-items:center;gap:8px;padding:9px;background:#151320;border:1px solid var(--line);border-radius:11px;font-size:13px}
-.pick input{width:auto;margin:0;accent-color:var(--pink)}
-.result{padding:12px;border-radius:12px;background:#151320;margin:8px 0;border:1px solid var(--line)}
-.safe{border-color:#397e72}.out{border-color:#a63d5b;background:#321b2a}
-footer{text-align:center;color:#81798f;font-size:11px;padding:20px}
-@media(min-width:650px){header{padding:32px max(24px,calc((100vw - 860px)/2)) 24px}main{padding-top:24px}}
+:root{
+ --bg:#eee9dc;--paper:#f8f4e9;--green:#263d31;--green2:#385542;
+ --wood:#896044;--red:#b7463e;--gold:#d8b875;--ink:#252c25;
+ --muted:#77796e;--line:#d8d1c1;--shadow:0 8px 24px #263d3114;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;min-height:100vh;padding-bottom:90px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+header{background:var(--green);color:#fff5df;padding:28px 20px 24px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff20;border-radius:50%;right:-75px;top:-100px}
+.brand{font-size:10px;letter-spacing:.22em;font-weight:900;color:#d9bd83}
+.hero{font-size:clamp(34px,10vw,54px);line-height:.9;font-weight:1000;letter-spacing:-.06em;margin:15px 0 10px;text-transform:uppercase}
+.hero span{color:#d9bd83}
+.sub{font-size:13px;line-height:1.5;color:#e0e1d5;max-width:480px}
+.hero-art{margin-top:20px;min-height:130px;border-radius:14px;background:linear-gradient(0deg,#17291ddd,#17291d22),url("https://images.unsplash.com/photo-1448375240586-882707db888b?w=1200") center 48%/cover;display:flex;align-items:end;padding:15px;border:1px solid #ffffff30}
+.hero-art strong{font-size:21px;color:#fff4dc;text-transform:uppercase;letter-spacing:-.03em}
+main{max-width:850px;margin:auto;padding:20px 15px 30px}
+.section{display:none}.section.active{display:block}
+h2{font-size:25px;letter-spacing:-.04em;margin:5px 0}
+h3{margin:0 0 9px}
+.lead{font-size:13px;color:var(--muted);line-height:1.5;margin:5px 0 18px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;margin:13px 0;box-shadow:var(--shadow)}
+.eyebrow{font-size:10px;letter-spacing:.15em;font-weight:900;color:var(--wood);text-transform:uppercase}
+label{display:block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#62665b;margin:13px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fffdf7;color:var(--ink);margin:0 0 8px}
+input[type=file]{font-size:12px}
+.btn{border:0;border-radius:10px;padding:12px 15px;background:var(--red);color:white;font-weight:800;font-size:13px}
+.btn.secondary{background:var(--green);color:#fff8e9}
+.btn.light{background:#e8dfcb;color:var(--green);border:1px solid var(--line)}
+.btn:disabled{opacity:.4}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}
+.stat{background:#e4dece;border-radius:12px;padding:12px}
+.stat b{display:block;font-size:23px;color:var(--green)}
+.stat span{font-size:9px;letter-spacing:.08em;font-weight:800;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.char{overflow:hidden;background:#fffdf7;border:1px solid var(--line);border-radius:13px;position:relative}
+.portrait{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#d9d4c5}
+.charinfo{padding:10px}.charinfo b{display:block;font-size:13px;overflow-wrap:anywhere}
+.charinfo small{font-size:10px;color:var(--muted)}
+.remove{position:absolute;top:7px;right:7px;border:0;border-radius:50%;background:#263d31e8;color:white;padding:6px 10px}
+.empty{border:1px dashed #b9b19f;border-radius:13px;padding:22px;text-align:center;color:var(--muted);font-size:13px;line-height:1.5}
+.picklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0 14px}
+.pick{display:flex;align-items:center;gap:8px;background:#fffdf7;border:1px solid var(--line);border-radius:9px;padding:9px;font-size:12px}
+.pick input{width:auto;margin:0;accent-color:var(--red)}
+.format-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.format{background:#fffdf7;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;color:var(--ink)}
+.format.selected{border:2px solid var(--red);background:#f8e9df}
+.format b{display:block;font-size:13px;margin:5px 0}
+.format small{font-size:10px;color:var(--muted);line-height:1.4}
+.pill{display:inline-block;background:#e6dfce;color:var(--green);border-radius:99px;padding:5px 9px;font-size:9px;font-weight:900;letter-spacing:.08em}
+.season-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:15px;margin:10px 0}
+.season-card h3{margin:8px 0 4px}
+.note{font-size:11px;line-height:1.5;color:var(--muted)}
+nav{position:fixed;z-index:10;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:#f8f4e9f2;backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+nav button{background:transparent;border:0;color:#77796e;font-size:10px;font-weight:800;padding:7px 3px;border-radius:10px}
+nav button .ico{display:block;font-size:19px;margin-bottom:3px}
+nav button.active{background:#e5dfcf;color:var(--green)}
+footer{text-align:center;color:#8a887d;font-size:10px;padding:15px}
+.hidden{display:none!important}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.format-grid{grid-template-columns:repeat(3,minmax(0,1fr))}header{padding:35px max(22px,calc((100vw - 820px)/2)) 28px}.hero-art{min-height:190px}.picklist{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <header>
- <div class="brand">UNIVERSO ORIGINAL · SIMULADOR FAN-MADE</div>
- <div class="hero">DRAMA TOTAL <span>SIMULATOR</span></div>
- <div class="sub">Tu casting. Tus temporadas. Tus alianzas, traiciones y eliminaciones. La isla está esperando.</div>
+ <div class="brand">THE ORIGINAL REALITY SHOW SIMULATOR</div>
+ <div class="hero">DRAMA TOTAL<br><span>SIMULATOR</span></div>
+ <div class="sub">Tu casting. Tus reglas. Tu temporada. Aquí empieza el drama.</div>
+ <div class="hero-art"><strong>¿Quién sobrevivirá al campamento?</strong></div>
 </header>
-<nav>
- <button class="active" data-tab="cast">Casting</button>
- <button data-tab="seasons">Temporadas</button>
- <button data-tab="episode">Episodios</button>
- <button data-tab="backup">Copias de seguridad</button>
-</nav>
+
 <main>
-<section id="cast" class="section active">
- <h2>Biblioteca de concursantes</h2><p class="lead">Añade tus personajes una sola vez y reutilízalos en todas tus temporadas.</p>
- <div class="stats"><div class="stat"><b id="castCount">0</b><span>PERSONAJES</span></div><div class="stat"><b id="seasonCount">0</b><span>TEMPORADAS</span></div><div class="stat"><b id="photoCount">0</b><span>CON FOTO</span></div></div>
+<section id="create" class="section active">
+ <div class="eyebrow">Diseña tu competición</div>
+ <h2>Crear temporada</h2>
+ <p class="lead">Elige a tus concursantes y construye una temporada a tu manera.</p>
+
  <div class="panel">
-  <h3 style="margin:0 0 12px">＋ Nuevo concursante</h3>
-  <label for="charName">Nombre del personaje</label><input id="charName" placeholder="Ej. Grimson">
-  <label for="charNick">Apodo (opcional)</label><input id="charNick" placeholder="Ej. El Sombrerero Zombie">
-  <label for="charPhoto">Fotografía o dibujo</label><input id="charPhoto" type="file" accept="image/*">
-  <div class="row"><button id="addChar">Guardar personaje</button><button class="secondary" id="clearForm">Limpiar</button></div>
-  <p class="note">Las imágenes se guardan en este navegador, en este dispositivo. Usa imágenes optimizadas y conserva una copia de seguridad. No necesitas crear URLs externas.</p>
+  <h3>01 · Nombre de la temporada</h3>
+  <input id="seasonName" placeholder="Ej. Drama Total: Isla Salvaje">
  </div>
- <div id="castGrid" class="grid"></div><div id="castEmpty" class="empty">Todavía no hay concursantes. ¡Añade el primero!</div>
+
+ <div class="panel">
+  <h3>02 · Elige tu casting</h3>
+  <p class="note">Selecciona personajes de tu biblioteca. Más adelante incorporaremos el catálogo oficial completo.</p>
+  <input id="characterSearch" placeholder="Buscar personaje..." oninput="renderPicks()">
+  <div id="seasonPicks" class="picklist"></div>
+  <div class="row">
+   <span class="note" id="selectedCount">0 seleccionados</span>
+   <button class="btn light" onclick="selectAllCharacters()">Seleccionar todos</button>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>03 · Elige la inspiración de tu temporada</h3>
+  <p class="note">El formato puede servirte como punto de partida. No te obliga a copiar todas sus reglas.</p>
+  <div class="format-grid" id="formatChoices">
+   <button class="format selected" data-format="Isla del Drama" onclick="chooseFormat(this)"><span class="pill">CLÁSICO</span><b>Isla del Drama</b><small>Campamento, equipos y desafíos de supervivencia.</small></button>
+   <button class="format" data-format="Luz, Drama, Acción" onclick="chooseFormat(this)"><span class="pill">PELÍCULA</span><b>Luz, Drama, Acción</b><small>Estudios, películas y desafíos cinematográficos.</small></button>
+   <button class="format" data-format="Gira Mundial" onclick="chooseFormat(this)"><span class="pill">VIAJE</span><b>Gira Mundial</b><small>Desafíos internacionales y aventura.</small></button>
+   <button class="format" data-format="Venganza de la Isla" onclick="chooseFormat(this)"><span class="pill">MUTACIÓN</span><b>Venganza de la Isla</b><small>Una isla contaminada y nuevos peligros.</small></button>
+   <button class="format" data-format="All Stars" onclick="chooseFormat(this)"><span class="pill">ESTRELLAS</span><b>All Stars</b><small>Regresan los concursantes más conocidos.</small></button>
+   <button class="format" data-format="Personalizado" onclick="chooseFormat(this)"><span class="pill">LIBRE</span><b>Personalizado</b><small>Construye una mezcla a tu gusto.</small></button>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h3>04 · Configura las reglas</h3>
+  <label for="challengeSource">Inspiración de los desafíos</label>
+  <select id="challengeSource">
+   <option>Isla del Drama</option><option>Luz, Drama, Acción</option><option>Gira Mundial</option><option>Venganza de la Isla</option><option>All Stars</option><option>Personalizados</option>
+  </select>
+  <label for="voteSystem">Sistema de votación</label>
+  <select id="voteSystem">
+   <option value="Votar para eliminar">Votar para eliminar</option>
+   <option value="Votar para salvar">Votar para salvar</option>
+   <option value="Decisión del equipo">Decisión del equipo</option>
+   <option value="Personalizado">Personalizado</option>
+  </select>
+  <label for="voteReveal">Revelación de votos</label>
+  <select id="voteReveal">
+   <option value="Secretos hasta el resultado">Secretos hasta el resultado</option>
+   <option value="Revelar papeletas una a una">Revelar papeletas una a una</option>
+  </select>
+  <label for="ceremony">Ceremonia de eliminación</label>
+  <select id="ceremony">
+   <option>Malvaviscos y muelle de la vergüenza</option>
+   <option>Trofeo de eliminación</option>
+   <option>Alfombra de eliminación</option>
+   <option>Ceremonia personalizada</option>
+  </select>
+  <label for="teamCount">Número de equipos</label>
+  <select id="teamCount"><option value="2">2 equipos</option><option value="3">3 equipos</option><option value="0">Sin equipos</option></select>
+  <p class="note">Estas opciones se guardarán con tu temporada. La simulación detallada de desafíos y ceremonias se desarrollará en la siguiente fase.</p>
+  <button class="btn" id="createSeason">Guardar mi temporada</button>
+ </div>
 </section>
+
 <section id="seasons" class="section">
- <h2>Crear una temporada</h2><p class="lead">Selecciona el formato clásico de Isla del Drama y elige qué personajes participarán.</p>
+ <div class="eyebrow">Tu universo de competición</div>
+ <h2>Temporadas</h2>
+ <p class="lead">Explora las campañas originales o vuelve a tus propias creaciones.</p>
  <div class="panel">
-  <label for="seasonName">Nombre de la temporada</label><input id="seasonName" placeholder="Ej. Drama Total: Isla Salvaje">
-  <label for="seasonCountSelect">Número de equipos</label><select id="seasonCountSelect"><option value="2">2 equipos · formato clásico</option><option value="3">3 equipos · formato especial</option></select>
-  <label>Selecciona el casting</label><div id="seasonPicks" class="checklist"></div>
-  <p class="note">Recomendación: 12–24 concursantes para una temporada larga. Necesitas al menos 4 para crear una temporada de prueba.</p>
-  <button id="createSeason">Crear temporada</button>
+  <h3>Campañas oficiales</h3>
+  <p class="note">La intención es reproducir cada campaña con su reparto, retos, ambientación y mecánicas originales.</p>
+  <div id="officialList"></div>
  </div>
- <div id="seasonList"></div>
-</section>
-<section id="episode" class="section">
- <h2>Centro de episodios</h2><p class="lead">La simulación será narrada episodio por episodio. Esta primera versión prepara tu casting y temporada; el motor narrativo se añadirá en la siguiente fase.</p>
- <div class="panel" id="episodePanel"><div class="empty">Primero crea una temporada en la pestaña «Temporadas».</div></div>
-</section>
-<section id="backup" class="section">
- <h2>Tus datos, bajo tu control</h2><p class="lead">Exporta tus personajes y temporadas para no perder el trabajo.</p>
  <div class="panel">
-  <button id="exportBtn" class="gold">Exportar copia de seguridad</button>
-  <p class="note">Descarga un archivo JSON con nombres, temporadas y fotografías. Guárdalo en Archivos o iCloud Drive.</p>
-  <label for="importFile">Restaurar una copia de seguridad</label><input id="importFile" type="file" accept=".json,application/json">
-  <button id="importBtn" class="secondary">Importar copia</button>
+  <h3>Mis temporadas</h3>
+  <p class="note">Tus temporadas personalizadas, guardadas para empezar o continuar cuando quieras.</p>
+  <div id="seasonList"></div>
+ </div>
+</section>
+
+<section id="custom" class="section">
+ <div class="eyebrow">Tu biblioteca personal</div>
+ <h2>Custom</h2>
+ <p class="lead">Crea tus propios concursantes y guárdalos para futuras temporadas.</p>
+ <div class="stats">
+  <div class="stat"><b id="castCount">0</b><span>PERSONAJES</span></div>
+  <div class="stat"><b id="photoCount">0</b><span>CON FOTO</span></div>
+  <div class="stat"><b id="seasonCount">0</b><span>TEMPORADAS</span></div>
+ </div>
+ <div class="panel">
+  <h3>＋ Nuevo personaje</h3>
+  <label for="charName">Nombre del personaje</label>
+  <input id="charName" placeholder="Ej. Grimson">
+  <label for="charPhoto">Fotografía o dibujo</label>
+  <input id="charPhoto" type="file" accept="image/*">
+  <button class="btn" id="addChar">Guardar personaje</button>
+  <p class="note">Las imágenes se guardan en este navegador y dispositivo. No se suben a la nube todavía. Exporta copias de seguridad para conservar tus datos.</p>
+ </div>
+ <input id="customSearch" placeholder="Buscar en tu biblioteca..." oninput="renderCast()">
+ <div id="castGrid" class="grid"></div>
+ <div id="castEmpty" class="empty">Todavía no tienes personajes personalizados. ¡Crea el primero!</div>
+ <div class="panel">
+  <h3>Copias de seguridad</h3>
+  <button id="exportBtn" class="btn secondary">Exportar mis datos</button>
+  <label for="importFile">Restaurar una copia JSON</label>
+  <input id="importFile" type="file" accept=".json,application/json">
+  <button id="importBtn" class="btn light">Importar copia</button>
   <p class="note">La importación reemplaza los datos actuales. Exporta primero una copia si quieres conservarlos.</p>
  </div>
 </section>
+
+<section id="episode" class="section">
+ <div class="eyebrow">La competición comienza</div>
+ <h2>Centro de episodios</h2>
+ <p class="lead">Aquí se desarrollarán los desafíos, las alianzas, las votaciones y las eliminaciones.</p>
+ <div class="panel" id="episodePanel"><div class="empty">Crea o selecciona una temporada para empezar.</div></div>
+</section>
 </main>
-<footer>DRAMA TOTAL SIMULATOR · Proyecto personal · Versión inicial 0.1</footer>
+
+<nav>
+ <button class="active" data-tab="create"><span class="ico">✚</span>Crear temporada</button>
+ <button data-tab="seasons"><span class="ico">🏆</span>Temporadas</button>
+ <button data-tab="custom"><span class="ico">♟</span>Custom</button>
+</nav>
+<footer>DRAMA TOTAL SIMULATOR · FAN-MADE PROJECT</footer>
+
 <script>
-const DB='DramaTotalSimDB', STORE='images';
+const DB='DramaTotalSimDB',STORE='images';
 let db;
 let data={characters:[],seasons:[],activeSeason:null};
+let chosenFormat='Isla del Drama';
 const $=id=>document.getElementById(id);
 function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>{db=r.result;resolve()};r.onerror=()=>reject(r.error)})}
 function imagePut(id,blob){return new Promise((res,rej)=>{let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(blob,id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
 function imageGet(id){return new Promise((res,rej)=>{let tx=db.transaction(STORE);let r=tx.objectStore(STORE).get(id);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 function imageDelete(id){return new Promise(res=>{let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(id);tx.oncomplete=res})}
-function save(){localStorage.setItem('dts-data',JSON.stringify(data));render()}
+function save(){localStorage.setItem('dts-data',JSON.stringify(data));renderAll()}
 function load(){try{let v=JSON.parse(localStorage.getItem('dts-data'));if(v&&Array.isArray(v.characters))data=v}catch(e){}}
 function uid(){return 'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function escapeHTML(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showTab(id){
+ document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));
+ if(id==='seasons')renderSeasons();
+ if(id==='custom')renderCast();
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function chooseFormat(button){
+ document.querySelectorAll('.format').forEach(x=>x.classList.remove('selected'));
+ button.classList.add('selected');chosenFormat=button.dataset.format;
+ if(chosenFormat!=='Personalizado'){
+  $('challengeSource').value=chosenFormat;
+  if(chosenFormat==='Isla del Drama')$('ceremony').value='Malvaviscos y muelle de la vergüenza';
+  if(chosenFormat==='Luz, Drama, Acción')$('ceremony').value='Trofeo de eliminación';
+  if(chosenFormat==='Gira Mundial')$('ceremony').value='Alfombra de eliminación';
+ }
+}
+function renderPicks(){
+ let box=$('seasonPicks');box.innerHTML='';
+ let q=$('characterSearch').value.toLowerCase();
+ let chosen=[...box.querySelectorAll('input:checked')].map(x=>x.value);
+ data.characters.filter(c=>c.name.toLowerCase().includes(q)).forEach(c=>{
+  let l=document.createElement('label');l.className='pick';
+  let checked=chosen.includes(c.id)||(!chosen.length&&data.characters.length>0);
+  l.innerHTML='<input type="checkbox" value="'+c.id+'" '+(checked?'checked':'')+'> '+escapeHTML(c.name);
+  box.append(l);
+ });
+ updateSelectedCount();
+ box.onchange=updateSelectedCount;
+ if(!data.characters.length)box.innerHTML='<span class="note">Primero crea personajes en Custom.</span>';
+}
+function updateSelectedCount(){
+ let n=[...$('seasonPicks').querySelectorAll('input:checked')].length;
+ $('selectedCount').textContent=n+' seleccionados';
+}
+function selectAllCharacters(){
+ $('seasonPicks').querySelectorAll('input').forEach(x=>x.checked=true);updateSelectedCount();
+}
 async function renderCast(){
- $('castCount').textContent=data.characters.length;$('photoCount').textContent=data.characters.filter(c=>c.photo).length;$('seasonCount').textContent=data.seasons.length;
- const grid=$('castGrid');grid.innerHTML='';
- for(const c of data.characters){let card=document.createElement('div');card.className='char';let img=document.createElement('img');img.className='portrait';img.alt=c.name;img.src='';if(c.photo){let blob=await imageGet(c.photo);if(blob)img.src=URL.createObjectURL(blob)}else{img.style.display='none'}
- let info=document.createElement('div');info.className='charinfo';info.innerHTML='<b>'+escapeHTML(c.name)+'</b><small>'+escapeHTML(c.nick||'Concursante')+'</small>';
- let del=document.createElement('button');del.className='remove';del.textContent='×';del.title='Eliminar personaje';del.onclick=async()=>{if(confirm('¿Eliminar a '+c.name+' de tu biblioteca?')){if(c.photo)await imageDelete(c.photo);data.characters=data.characters.filter(x=>x.id!==c.id);data.seasons.forEach(s=>s.cast=s.cast.filter(id=>id!==c.id));save()}};
- card.append(img,info,del);grid.append(card)}
+ $('castCount').textContent=data.characters.length;
+ $('photoCount').textContent=data.characters.filter(c=>c.photo).length;
+ $('seasonCount').textContent=data.seasons.length;
+ let grid=$('castGrid');grid.innerHTML='';
+ let q=($('customSearch')?.value||'').toLowerCase();
+ for(const c of data.characters.filter(c=>c.name.toLowerCase().includes(q))){
+  let card=document.createElement('div');card.className='char';
+  let img=document.createElement('img');img.className='portrait';img.alt=c.name;
+  if(c.photo){let blob=await imageGet(c.photo);if(blob)img.src=URL.createObjectURL(blob)}
+  else img.style.display='none';
+  let info=document.createElement('div');info.className='charinfo';
+  info.innerHTML='<b>'+escapeHTML(c.name)+'</b><small>Personaje personalizado</small>';
+  let del=document.createElement('button');del.className='remove';del.textContent='×';del.title='Eliminar personaje';
+  del.onclick=async()=>{if(confirm('¿Eliminar a '+c.name+' de tu biblioteca?')){if(c.photo)await imageDelete(c.photo);data.characters=data.characters.filter(x=>x.id!==c.id);data.seasons.forEach(s=>s.cast=s.cast.filter(id=>id!==c.id));save()}};
+  card.append(img,info,del);grid.append(card);
+ }
  $('castEmpty').style.display=data.characters.length?'none':'block';
- renderPicks();renderSeasons();renderEpisode();
+ renderPicks();
 }
-function renderPicks(){let box=$('seasonPicks');box.innerHTML='';if(!data.characters.length){box.innerHTML='<span class="note">Primero añade personajes en Casting.</span>';return}
- data.characters.forEach(c=>{let l=document.createElement('label');l.className='pick';l.innerHTML='<input type="checkbox" value="'+c.id+'" checked> '+escapeHTML(c.name);box.append(l)})}
-function renderSeasons(){let box=$('seasonList');box.innerHTML='';data.seasons.forEach(s=>{let p=document.createElement('div');p.className='panel';p.innerHTML='<div class="row"><div><span class="pill">TEMPORADA</span><h3>'+escapeHTML(s.name)+'</h3><span class="note">'+s.cast.length+' concursantes · '+s.teams+' equipos</span></div><button class="secondary" data-open="'+s.id+'">Seleccionar</button></div>';box.append(p);p.querySelector('button').onclick=()=>{data.activeSeason=s.id;save();document.querySelector('[data-tab="episode"]').click()}})}
-function renderEpisode(){let s=data.seasons.find(x=>x.id===data.activeSeason);let p=$('episodePanel');if(!s){p.innerHTML='<div class="empty">Primero crea una temporada y selecciónala.</div>';return}
- let names=s.cast.map(id=>data.characters.find(c=>c.id===id)?.name).filter(Boolean);
- p.innerHTML='<span class="pill">TEMPORADA ACTIVA</span><h3>'+escapeHTML(s.name)+'</h3><p class="note">'+names.length+' concursantes preparados · '+s.teams+' equipos</p><div class="empty">El motor de episodios, los desafíos, las alianzas y la ceremonia de eliminación serán la siguiente fase de desarrollo.</div>';
+function renderSeasons(){
+ let box=$('seasonList');box.innerHTML='';
+ if(!data.seasons.length)box.innerHTML='<div class="empty">Todavía no has creado temporadas.</div>';
+ data.seasons.forEach(s=>{
+  let p=document.createElement('div');p.className='season-card';
+  p.innerHTML='<span class="pill">MI TEMPORADA</span><h3>'+escapeHTML(s.name)+'</h3><p class="note">'+(s.cast||[]).length+' concursantes · '+escapeHTML(s.format||'Formato clásico')+'</p><button class="btn secondary">Abrir temporada</button>';
+  p.querySelector('button').onclick=()=>{data.activeSeason=s.id;save();showTab('episode')};box.append(p);
+ });
 }
-$('addChar').onclick=async()=>{let name=$('charName').value.trim(),nick=$('charNick').value.trim(),file=$('charPhoto').files[0];if(!name){alert('Escribe el nombre del personaje.');return}let id=uid(),photo=null;if(file){if(!file.type.startsWith('image/')){alert('Selecciona una imagen.');return}if(file.size>8*1024*1024){alert('La imagen supera 8 MB. Elige una versión más ligera.');return}photo='img-'+id;await imagePut(photo,file)}data.characters.push({id,name,nick,photo});$('charName').value='';$('charNick').value='';$('charPhoto').value='';save()};
-$('clearForm').onclick=()=>{$('charName').value='';$('charNick').value='';$('charPhoto').value=''};
-$('createSeason').onclick=()=>{let name=$('seasonName').value.trim()||'Mi temporada';let cast=[...$('seasonPicks').querySelectorAll('input:checked')].map(x=>x.value);if(cast.length<4){alert('Selecciona al menos 4 personajes.');return}let s={id:uid(),name,teams:Number($('seasonCountSelect').value),cast,created:new Date().toISOString()};data.seasons.push(s);data.activeSeason=s.id;$('seasonName').value='';save();document.querySelector('[data-tab="episode"]').click()};
-$('exportBtn').onclick=async()=>{let out={version:1,characters:[],seasons:data.seasons,activeSeason:data.activeSeason};for(const c of data.characters){let copy={...c};if(c.photo){let b=await imageGet(c.photo);if(b){copy.imageData=await blobToData(b)}}out.characters.push(copy)}let blob=new Blob([JSON.stringify(out)],{type:'application/json'});download(blob,'drama-total-backup.json')};
+function renderOfficial(){
+ let box=$('officialList');box.innerHTML='';
+ ['Isla del Drama','Luz, Drama, Acción','Gira Mundial','Venganza de la Isla','All Stars'].forEach(name=>{
+  let p=document.createElement('div');p.className='season-card';
+  p.innerHTML='<span class="pill">CAMPAÑA OFICIAL</span><h3>'+name+'</h3><p class="note">Campaña fiel a la serie · Contenido en desarrollo</p>';
+  box.append(p);
+ });
+}
+function renderEpisode(){
+ let s=data.seasons.find(x=>x.id===data.activeSeason),p=$('episodePanel');
+ if(!s){p.innerHTML='<div class="empty">Crea una temporada y selecciónala para verla aquí.</div>';return}
+ let names=(s.cast||[]).map(id=>data.characters.find(c=>c.id===id)?.name).filter(Boolean);
+ p.innerHTML='<span class="pill">TEMPORADA ACTIVA</span><h3>'+escapeHTML(s.name)+'</h3><p class="note">'+names.length+' concursantes · '+escapeHTML(s.format||'')+'</p><p class="note">Desafíos: '+escapeHTML(s.challengeSource||'')+'<br>Votación: '+escapeHTML(s.voteSystem||'')+'<br>Ceremonia: '+escapeHTML(s.ceremony||'')+'</p><div class="empty">La narración de desafíos, las alianzas, las papeletas y las eliminaciones se incorporarán en la siguiente fase.</div>';
+}
+function renderAll(){renderCast();renderSeasons();renderOfficial();renderEpisode()}
+$('addChar').onclick=async()=>{
+ let name=$('charName').value.trim(),file=$('charPhoto').files[0];
+ if(!name){alert('Escribe el nombre del personaje.');return}
+ if(file&&!file.type.startsWith('image/')){alert('Selecciona una imagen válida.');return}
+ if(file&&file.size>8*1024*1024){alert('La imagen supera 8 MB. Elige una más ligera.');return}
+ let id=uid(),photo=null;if(file){photo='img-'+id;await imagePut(photo,file)}
+ data.characters.push({id,name,photo});
+ $('charName').value='';$('charPhoto').value='';save();
+};
+$('createSeason').onclick=()=>{
+ let name=$('seasonName').value.trim()||'Mi temporada';
+ let cast=[...$('seasonPicks').querySelectorAll('input:checked')].map(x=>x.value);
+ if(cast.length<4){alert('Selecciona al menos 4 personajes.');return}
+ let s={
+  id:uid(),name,cast,format:chosenFormat,
+  challengeSource:$('challengeSource').value,
+  voteSystem:$('voteSystem').value,
+  voteReveal:$('voteReveal').value,
+  ceremony:$('ceremony').value,
+  teams:Number($('teamCount').value),
+  created:new Date().toISOString()
+ };
+ data.seasons.push(s);data.activeSeason=s.id;
+ $('seasonName').value='';save();showTab('episode');
+};
 function blobToData(blob){return new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(blob)})}
 function dataToBlob(url){let [head,body]=url.split(',');let mime=head.match(/:(.*?);/)[1];let bin=atob(body),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return new Blob([arr],{type:mime})}
 function download(blob,name){let url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
-$('importBtn').onclick=async()=>{let f=$('importFile').files[0];if(!f){alert('Selecciona primero un archivo JSON.');return}try{let v=JSON.parse(await f.text());if(!Array.isArray(v.characters)||!Array.isArray(v.seasons))throw 0;if(!confirm('Esto reemplazará los datos actuales. ¿Continuar?'))return;for(let c of v.characters){if(c.imageData){let key='img-'+c.id;await imagePut(key,dataToBlob(c.imageData));c.photo=key;delete c.imageData}else c.photo=null}data={characters:v.characters,seasons:v.seasons,activeSeason:v.activeSeason||null};save();alert('Copia restaurada.')}catch(e){alert('No se pudo leer esa copia de seguridad.')}};
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));if(b.dataset.tab==='seasons')renderSeasons()});
-(async()=>{await openDB();load();renderCast()})();
+$('exportBtn').onclick=async()=>{
+ let out={version:2,characters:[],seasons:data.seasons,activeSeason:data.activeSeason};
+ for(const c of data.characters){let copy={...c};if(c.photo){let b=await imageGet(c.photo);if(b)copy.imageData=await blobToData(b)}out.characters.push(copy)}
+ download(new Blob([JSON.stringify(out)],{type:'application/json'}),'drama-total-backup.json');
+};
+$('importBtn').onclick=async()=>{
+ let f=$('importFile').files[0];if(!f){alert('Selecciona primero un archivo JSON.');return}
+ try{
+  let v=JSON.parse(await f.text());
+  if(!Array.isArray(v.characters)||!Array.isArray(v.seasons))throw 0;
+  if(!confirm('Esto reemplazará los datos actuales. ¿Continuar?'))return;
+  for(let c of v.characters){if(c.imageData){let key='img-'+c.id;await imagePut(key,dataToBlob(c.imageData));c.photo=key;delete c.imageData}else c.photo=null}
+  data={characters:v.characters,seasons:v.seasons,activeSeason:v.activeSeason||null};
+  save();alert('Copia restaurada.');
+ }catch(e){alert('No se pudo leer esa copia de seguridad.')}
+};
+(async()=>{
+ try{await openDB();load();renderAll()}
+ catch(e){alert('No se pudo abrir el almacenamiento de imágenes en este navegador.')}
+})();
 </script>
-</body></html>
+</body>
+</html>
