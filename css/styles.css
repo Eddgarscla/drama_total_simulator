@@ -1,4 +1,3 @@
-<style>
 :root{
  --bg:#eee9dc;--paper:#f8f4e9;--green:#263d31;--green2:#385542;
  --wood:#896044;--red:#b7463e;--gold:#d8b875;--ink:#252c25;
@@ -62,4 +61,3 @@ nav button.active{background:#e5dfcf;color:var(--green)}
 footer{text-align:center;color:#8a887d;font-size:10px;padding:15px}
 .hidden{display:none!important}
 @media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.format-grid{grid-template-columns:repeat(3,minmax(0,1fr))}header{padding:35px max(22px,calc((100vw - 820px)/2)) 28px}.hero-art{min-height:190px}.picklist{grid-template-columns:repeat(3,minmax(0,1fr))}}
-</style>
