@@ -1,1 +1,39 @@
-// Gestión de episodios de Drama Total
+
+import { data } from './storage.js';
+import { escapeHTML } from './characters.js';
+
+const $ = id => document.getElementById(id);
+
+export function renderEpisode() {
+  const season = data.seasons.find(s => s.id === data.activeSeason);
+  const panel = $('episodePanel');
+
+  if (!season) {
+    panel.innerHTML =
+      '<div class="empty">Crea una temporada y selecciónala para verla aquí.</div>';
+    return;
+  }
+
+  const names = (season.cast || [])
+    .map(id => data.characters.find(c => c.id === id)?.name)
+    .filter(Boolean);
+
+  panel.innerHTML =
+    '<span class="pill">TEMPORADA ACTIVA</span>' +
+    '<h3>' + escapeHTML(season.name) + '</h3>' +
+    '<p class="note">' + names.length + ' concursantes · ' +
+    escapeHTML(season.format || '') + '</p>' +
+    '<p class="note">' +
+    'Desafíos: ' + escapeHTML(season.challengeSource || '') +
+    '<br>Votación: ' + escapeHTML(season.voteSystem || '') +
+    '<br>Ceremonia: ' + escapeHTML(season.ceremony || '') +
+    '</p>' +
+    '<div class="empty">' +
+    'Aquí desarrollaremos los desafíos, las alianzas, las votaciones, ' +
+    'las ceremonias y las eliminaciones.' +
+    '</div>';
+}
+
+export function initEpisodes() {
+  document.addEventListener('open-season', renderEpisode);
+}
