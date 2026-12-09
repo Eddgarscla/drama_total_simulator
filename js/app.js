@@ -1,11 +1,18 @@
 
-import { data, openDB, loadData } from './storage.js';
-import { initCharacters, renderCast } from './characters.js';
+import { openDB, loadData } from './storage.js';
+
+import {
+  initCharacters,
+  renderCast
+} from './characters.js';
+
 import {
   initSeasons,
   renderSeasons,
-  renderOfficial
+  renderOfficial,
+  selectAllCharacters
 } from './seasons.js';
+
 import {
   initEpisodes,
   renderEpisode
@@ -47,17 +54,15 @@ async function startApp() {
       button.onclick = () => showTab(button.dataset.tab);
     });
 
-    $('selectedCount').nextElementSibling.onclick = () => {
-      import('./seasons.js').then(module => {
-        module.selectAllCharacters();
-      });
-    };
+    $('selectedCount').nextElementSibling.onclick =
+      selectAllCharacters;
 
     document.addEventListener('open-season', () => {
       showTab('episode');
     });
 
     renderAll();
+
   } catch (error) {
     console.error(error);
     alert('No se pudo iniciar Drama Total Simulator. Comprueba el almacenamiento del navegador.');
@@ -65,4 +70,3 @@ async function startApp() {
 }
 
 startApp();
-
